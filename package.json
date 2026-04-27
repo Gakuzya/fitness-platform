@@ -1,0 +1,14 @@
+{
+  "name": "fitness-platform",
+  "version": "1.0.0",
+  "description": "Fitness and Nutrition Planning Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

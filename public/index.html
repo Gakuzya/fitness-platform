@@ -1,0 +1,145 @@
+<!DOCTYPE current html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlan - Платформа фитнеса и питания</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="logo">Fit<span class="highlight">Plan</span></div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-btn active" data-target="dashboard">Дашборд</a></li>
+            <li><a href="#" class="nav-btn" data-target="workouts">Тренировки</a></li>
+            <li><a href="#" class="nav-btn" data-target="nutrition">Питание</a></li>
+        </ul>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="container">
+
+        <!-- Секция: Дашборд -->
+        <section id="dashboard" class="view-section active">
+            <header class="section-header">
+                <h1>Добро пожаловать в профиль!</h1>
+                <p>Ваша сводка активности на сегодня.</p>
+            </header>
+            
+            <div class="stats-grid">
+                <div class="stat-card glass">
+                    <h3>Тренировок выполнено</h3>
+                    <div class="stat-value" id="total-workouts-count">0</div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Сожжено калорий</h3>
+                    <div class="stat-value" id="burned-calories">0 <span class="unit">ккал</span></div>
+                </div>
+                <div class="stat-card glass">
+                    <h3>Потреблено калорий</h3>
+                    <div class="stat-value" id="consumed-calories">0 <span class="unit">ккал</span></div>
+                </div>
+            </div>
+            
+            <div class="dashboard-banner glass gradient-border">
+                <h2>Ваш следующий шаг</h2>
+                <p>Не забудьте зафиксировать сегодняшний обед и спланировать вечернюю тренировку.</p>
+            </div>
+        </section>
+
+        <!-- Секция: Тренировки -->
+        <section id="workouts" class="view-section">
+            <header class="section-header">
+                <h1>Ваши Тренировки</h1>
+                <p>Добавляйте и отслеживайте свои спортивные достижения.</p>
+            </header>
+
+            <div class="layout-grid">
+                <!-- Форма добавления тренировки -->
+                <div class="form-container glass">
+                    <h2>Новая тренировка</h2>
+                    <form id="workout-form">
+                        <div class="form-group">
+                            <label for="workout-title">Название тренировки</label>
+                            <input type="text" id="workout-title" placeholder="Бег, Йога, Силовая..." required>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label for="workout-duration">Длительность (мин)</label>
+                                <input type="number" id="workout-duration" min="1" placeholder="45" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="workout-calories">Расход калорий (ккал)</label>
+                                <input type="number" id="workout-calories" min="1" placeholder="300" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Добавить тренировку</button>
+                    </form>
+                </div>
+
+                <!-- Список тренировок -->
+                <div class="list-container">
+                    <h2>Журнал тренировок</h2>
+                    <div id="workouts-list" class="cards-list">
+                        <!-- Сюда JS загрузит карточки тренировок -->
+                        <div class="loading">Загрузка данных...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция: Питание -->
+        <section id="nutrition" class="view-section">
+            <header class="section-header">
+                <h1>Дневник Питания</h1>
+                <p>Следите за своим рационом и потреблением калорий.</p>
+            </header>
+
+            <div class="layout-grid">
+                <!-- Форма добавления приема пищи -->
+                <div class="form-container glass">
+                    <h2>Новый прием пищи</h2>
+                    <form id="meal-form">
+                        <div class="form-group">
+                            <label for="meal-name">Название блюда</label>
+                            <input type="text" id="meal-name" placeholder="Омлет, салат..." required>
+                        </div>
+                        <div class="row">
+                            <div class="form-group">
+                                <label for="meal-type">Тип</label>
+                                <select id="meal-type" required>
+                                    <option value="Завтрак">Завтрак</option>
+                                    <option value="Обед">Обед</option>
+                                    <option value="Ужин">Ужин</option>
+                                    <option value="Перекус">Перекус</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="meal-calories">Калорийность (ккал)</label>
+                                <input type="number" id="meal-calories" min="1" placeholder="400" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Добавить запись</button>
+                    </form>
+                </div>
+
+                <!-- Список питания -->
+                <div class="list-container">
+                    <h2>История питания</h2>
+                    <div id="meals-list" class="cards-list">
+                        <!-- Сюда JS загрузит карточки питания -->
+                        <div class="loading">Загрузка данных...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
