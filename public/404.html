@@ -3,26 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 - Страница не найдена | FitPlan</title>
-    <link rel="stylesheet" href="/style.css"> <!-- путь абсолютный чтобы работало при любой вложенности URL -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>404 - Страница ушла на кардио</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-
-    <!-- Навигация (простая для 404) -->
-    <nav class="navbar">
-        <div class="logo">Fit<span class="highlight">Plan</span></div>
-    </nav>
-
-    <!-- Основной контент -->
-    <main class="container">
-        <div class="not-found glass">
-            <h1>404</h1>
-            <h2>Упс! Вы сбились с пути.</h2>
-            <p>Страница, которую вы ищете, не существует. Возможно, она была удалена, или вы ошиблись с ссылкой.</p>
-            <a href="/" class="btn btn-primary">Вернуться в тренировкам</a>
-        </div>
-    </main>
-
+<body style="display: flex; justify-content: center; align-items: center; height: 100vh; background-color: var(--bg-color); color: var(--text-primary); text-align: center;">
+    <div class="glass" style="padding: 3rem; max-width: 500px;">
+        <h1 style="font-size: 6rem; color: var(--accent-glow);">404</h1>
+        <h2>Ой! Похоже, эта страница ушла на кардио...</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Она сжигает калории и появится нескоро. Давайте вернемся на дашборд и продолжим тренировку.</p>
+        <a href="/" class="btn btn-primary" style="text-decoration: none;">Вернуться на базу</a>
+    </div>
 </body>
 </html>

@@ -1,145 +1,382 @@
-<!DOCTYPE current html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FitPlan - Платформа фитнеса и питания</title>
+    <meta name="description" content="Продвинутая фитнес-платформа для трекинга тренировок, воды и питания. Общайтесь на форуме и зарабатывайте опыт XP!">
+    <title>FitPlan - Ваша фитнес-экосистема</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
     <!-- Навигация -->
     <nav class="navbar">
         <div class="logo">Fit<span class="highlight">Plan</span></div>
-        <ul class="nav-links">
-            <li><a href="#" class="nav-btn active" data-target="dashboard">Дашборд</a></li>
-            <li><a href="#" class="nav-btn" data-target="workouts">Тренировки</a></li>
-            <li><a href="#" class="nav-btn" data-target="nutrition">Питание</a></li>
+        <button class="burger-menu" id="burger-menu">&#9776;</button>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#" class="nav-btn active" data-target="news" style="color:var(--accent-glow)">Главное</a></li>
+            <li><a href="#" class="nav-btn" data-target="search-section">🔍 Поиск</a></li>
+            <li class="guest-link"><a href="#" class="nav-btn" data-target="login">Вход / Регистрация</a></li>
+            <li><a href="#" class="nav-btn" data-target="tips">Советы</a></li>
+            <li><a href="#" class="nav-btn" data-target="calculators">Калькуляторы</a></li>
+            
+            <li class="auth-link"><a href="#" class="nav-btn" data-target="dashboard">Дашборд</a></li>
+            <li class="auth-link"><a href="#" class="nav-btn" data-target="workouts">Дневники</a></li>
+            <li class="auth-link"><a href="#" class="nav-btn" data-target="forum">CommUnity</a></li>
+            <li class="auth-link"><a href="#" class="nav-btn" data-target="profile">Мой Профиль</a></li>
+            <li class="auth-link admin-only" style="display:none;"><a href="#" class="nav-btn" data-target="admin" style="color:var(--danger-color)">Админ-Панель</a></li>
+            
+            <li class="auth-link"><a href="#" id="logout-btn" style="color: var(--danger-color);">Выйти</a></li>
+            <li><button id="theme-toggle-btn" class="btn btn-primary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">Светлая тема</button></li>
         </ul>
     </nav>
 
-    <!-- Основной контент -->
-    <main class="container">
+    <!-- Резерв места, чтобы не сбить отступы -->
 
-        <!-- Секция: Дашборд -->
-        <section id="dashboard" class="view-section active">
-            <header class="section-header">
-                <h1>Добро пожаловать в профиль!</h1>
-                <p>Ваша сводка активности на сегодня.</p>
-            </header>
-            
-            <div class="stats-grid">
-                <div class="stat-card glass">
-                    <h3>Тренировок выполнено</h3>
-                    <div class="stat-value" id="total-workouts-count">0</div>
-                </div>
-                <div class="stat-card glass">
-                    <h3>Сожжено калорий</h3>
-                    <div class="stat-value" id="burned-calories">0 <span class="unit">ккал</span></div>
-                </div>
-                <div class="stat-card glass">
-                    <h3>Потреблено калорий</h3>
-                    <div class="stat-value" id="consumed-calories">0 <span class="unit">ккал</span></div>
-                </div>
-            </div>
-            
-            <div class="dashboard-banner glass gradient-border">
-                <h2>Ваш следующий шаг</h2>
-                <p>Не забудьте зафиксировать сегодняшний обед и спланировать вечернюю тренировку.</p>
-            </div>
-        </section>
+    <!-- Основной контент (Сайдбар убран, сетка теперь стандартная) -->
+    <main class="container" style="padding-top: 0;">
+        <div class="main-content">
 
-        <!-- Секция: Тренировки -->
-        <section id="workouts" class="view-section">
-            <header class="section-header">
-                <h1>Ваши Тренировки</h1>
-                <p>Добавляйте и отслеживайте свои спортивные достижения.</p>
-            </header>
-
-            <div class="layout-grid">
-                <!-- Форма добавления тренировки -->
-                <div class="form-container glass">
-                    <h2>Новая тренировка</h2>
-                    <form id="workout-form">
-                        <div class="form-group">
-                            <label for="workout-title">Название тренировки</label>
-                            <input type="text" id="workout-title" placeholder="Бег, Йога, Силовая..." required>
-                        </div>
-                        <div class="row">
-                            <div class="form-group">
-                                <label for="workout-duration">Длительность (мин)</label>
-                                <input type="number" id="workout-duration" min="1" placeholder="45" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="workout-calories">Расход калорий (ккал)</label>
-                                <input type="number" id="workout-calories" min="1" placeholder="300" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Добавить тренировку</button>
-                    </form>
+            <!-- Поиск -->
+            <section id="search-section" class="view-section">
+                <header class="section-header">
+                    <h1>Умный Поиск</h1>
+                    <p>Ищите статьи в Советах и посты в CommUnity.</p>
+                </header>
+                <div class="search-bar">
+                    <input type="text" id="global-search-input" placeholder="Введите ключевое слово..." style="background:var(--bg-glass); border:1px solid var(--border-color); color:var(--text-primary); padding:0.5rem; font-size:1.1rem; width:100%;">
+                    <button class="btn btn-primary" id="global-search-btn">Найти</button>
                 </div>
+                <div id="search-results" class="cards-list" style="margin-top:2rem; display:none;"></div>
+            </section>
 
-                <!-- Список тренировок -->
-                <div class="list-container">
-                    <h2>Журнал тренировок</h2>
-                    <div id="workouts-list" class="cards-list">
-                        <!-- Сюда JS загрузит карточки тренировок -->
-                        <div class="loading">Загрузка данных...</div>
+            <!-- Лента новостей -->
+            <section id="news" class="view-section active">
+                <header class="section-header">
+                    <h1>Главные Новости</h1>
+                    <p>Будьте в курсе последних событий экосистемы FitPlan.</p>
+                </header>
+                <div class="cards-list">
+                    <div class="data-card glass" style="flex-direction: column; align-items: flex-start;">
+                        <h3>🔥 Глобальное обновление 2.0 уже здесь!</h3>
+                        <p style="margin-top: 0.5rem; color: var(--text-secondary);">Мы добавили крутую геймификацию, вложенные комментарии на форуме и умные калькуляторы здоровья. Растите в рангах и зарабатывайте XP.</p>
+                        <span class="badge" style="margin-top: 1rem;">15 минут назад</span>
+                    </div>
+
+                    <!-- Реклама встроена прямо в ленту новостей -->
+                    <div class="ad-banner glass" style="background: rgba(0, 240, 255, 0.05); border: 1px solid var(--accent-glow); margin: 1rem 0; width: 100%;">
+                        <div class="ad-label" style="background: var(--accent-glow); color: #000;">Спонсор</div>
+                        <h3>Спортпит PRO</h3>
+                        <p>Протеин нового поколения для быстрого восстановления. Скидка 20% по промокоду <strong>FIT24</strong>.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem; padding: 0.5rem 1rem; width: auto;">Купить со скидкой</button>
+                    </div>
+
+                    <div class="data-card glass" style="flex-direction: column; align-items: flex-start;">
+                        <h3>💧 Как правильно отслеживать воду?</h3>
+                        <p style="margin-top: 0.5rem; color: var(--text-secondary);">Используйте наш новый Water Tracker в личном кабинете. Норма потребления 8 стаканов воды позволит вашему телу быстрее избавляться от токсинов и ускорит метаболизм.</p>
+                        <span class="badge" style="margin-top: 1rem;">Вчера в 14:00</span>
+                    </div>
+
+                    <!-- Еще одна реклама в ленте -->
+                    <div class="ad-banner glass" style="background: rgba(57, 255, 20, 0.05); border: 1px solid var(--accent-glow-secondary); margin: 1rem 0; width: 100%;">
+                        <div class="ad-label" style="background: var(--accent-glow-secondary); color: #000;">Реклама</div>
+                        <h3>Фитнес-тур на Бали 🌴</h3>
+                        <p>Восстановите силы в идеальном климате. Тренировки с профессионалами и отдых на лучшем пляже мира. Открыт набор в новые группы!</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem; padding: 0.5rem 1rem; width: auto; background: var(--accent-glow-secondary);">Смотреть тур</button>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Секция: Питание -->
-        <section id="nutrition" class="view-section">
-            <header class="section-header">
-                <h1>Дневник Питания</h1>
-                <p>Следите за своим рационом и потреблением калорий.</p>
-            </header>
-
-            <div class="layout-grid">
-                <!-- Форма добавления приема пищи -->
-                <div class="form-container glass">
-                    <h2>Новый прием пищи</h2>
-                    <form id="meal-form">
-                        <div class="form-group">
-                            <label for="meal-name">Название блюда</label>
-                            <input type="text" id="meal-name" placeholder="Омлет, салат..." required>
-                        </div>
-                        <div class="row">
-                            <div class="form-group">
-                                <label for="meal-type">Тип</label>
-                                <select id="meal-type" required>
-                                    <option value="Завтрак">Завтрак</option>
-                                    <option value="Обед">Обед</option>
-                                    <option value="Ужин">Ужин</option>
-                                    <option value="Перекус">Перекус</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="meal-calories">Калорийность (ккал)</label>
-                                <input type="number" id="meal-calories" min="1" placeholder="400" required>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Добавить запись</button>
-                    </form>
-                </div>
-
-                <!-- Список питания -->
-                <div class="list-container">
-                    <h2>История питания</h2>
-                    <div id="meals-list" class="cards-list">
-                        <!-- Сюда JS загрузит карточки питания -->
-                        <div class="loading">Загрузка данных...</div>
+            <!-- Вход / Регистрация -->
+            <section id="login" class="view-section">
+                <header class="section-header">
+                    <h1>Экосистема Фитнеса</h1>
+                    <p>Тренируйтесь, общайтесь, прокачивайте свой ранг!</p>
+                </header>
+                <div class="layout-grid">
+                    <div class="form-container glass">
+                        <h2>Войти</h2>
+                        <form id="login-form">
+                            <div class="form-group"><input type="email" id="login-email" placeholder="Email" required></div>
+                            <div class="form-group"><input type="password" id="login-password" placeholder="Пароль" required></div>
+                            <button type="submit" class="btn btn-primary">Войти</button>
+                        </form>
+                    </div>
+                    <div class="form-container glass">
+                        <h2>Создать аккаунт</h2>
+                        <form id="register-form">
+                            <div class="form-group"><input type="text" id="reg-name" placeholder="Имя" required></div>
+                            <div class="form-group"><input type="email" id="reg-email" placeholder="Email" required></div>
+                            <div class="form-group"><input type="password" id="reg-password" placeholder="Пароль" required></div>
+                            <button type="submit" class="btn btn-primary">Присоединиться</button>
+                        </form>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
+            <!-- Профиль -->
+            <section id="profile" class="view-section">
+                <header class="section-header">
+                    <h1>Профиль Игрока</h1>
+                    <p>Отслеживайте свой ранг и водный баланс.</p>
+                </header>
+                <div class="layout-grid">
+                    <div class="form-container glass">
+                        <h2><span id="profile-name-display">Имя</span></h2>
+                        <p style="color:var(--text-secondary)">Ранг: <strong id="profile-rank" style="color:var(--accent-glow)">Новичок</strong></p>
+                        <p style="color:var(--text-secondary)">Опыт XP: <strong id="profile-xp">0</strong></p>
+                        <hr style="margin:1rem 0; border:var(--border-color);">
+                        <form id="profile-form">
+                            <div class="form-group"><label>Имя</label><input type="text" id="profile-name-input" required></div>
+                            <div class="form-group"><label>Email</label><input type="email" id="profile-email" required></div>
+                            <div class="form-group"><label>Фитнес-цель</label><input type="text" id="profile-goal" placeholder="Например: Набрать массу"></div>
+                            <button type="submit" class="btn btn-primary" style="margin-top:0.5rem; margin-bottom:1rem; width:100%;">Сохранить изменения</button>
+                        </form>
+                        <button id="delete-account-btn" class="btn" style="background:var(--danger-color); color:#fff; width:100%;">Удалить аккаунт навсегда</button>
+                    </div>
+
+                    <div class="form-container glass" style="text-align:center;">
+                        <h2>Water Tracker</h2>
+                        <p style="color:var(--text-secondary); font-size:0.9rem;">Пейте воду, чтобы быть в тонусе!</p>
+                        <div class="water-container">
+                            <div class="water-fill" id="water-fill"></div>
+                        </div>
+                        <div style="font-weight:bold; margin-bottom:1rem;" id="water-count">0 / 8 стаканов</div>
+                        <button class="btn btn-primary" id="add-water-btn">+ Стакан</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Дашборд -->
+            <section id="dashboard" class="view-section">
+                <header class="section-header">
+                    <h1>Сводка</h1>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <h3>Тренировки</h3><div class="stat-value" id="total-workouts-count">0</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>Сожжено</h3><div class="stat-value" id="burned-calories">0 <span class="unit">ккал</span></div>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>Потреблено</h3><div class="stat-value" id="consumed-calories">0 <span class="unit">ккал</span></div>
+                    </div>
+                </div>
+                <!-- График -->
+                <div class="form-container glass" style="margin-top:2rem;">
+                    <h2>Динамика веса</h2>
+                    <canvas id="weight-chart" style="max-height:300px; width:100%;"></canvas>
+                </div>
+            </section>
+
+            <!-- Дневники (Совмещено Тренировки и Питание) -->
+            <section id="workouts" class="view-section">
+                <header class="section-header"><h1>Ваши Дневники</h1></header>
+                <div class="layout-grid">
+                    <div>
+                        <div class="form-container glass">
+                            <h2>+ Тренировка</h2>
+                            <form id="workout-form">
+                                <input type="text" id="workout-title" placeholder="Бег" required style="margin-bottom:1rem; width:100%;">
+                                <div class="row">
+                                    <input type="number" id="workout-duration" placeholder="Мин" required style="width:100%;">
+                                    <input type="number" id="workout-calories" placeholder="Ккал" required style="width:100%;">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Добавить</button>
+                            </form>
+                        </div>
+                        <div id="workouts-list" class="cards-list" style="margin-top:1rem;"></div>
+                    </div>
+                    <div>
+                        <div class="form-container glass">
+                            <h2>+ Еда</h2>
+                            <form id="meal-form">
+                                <input type="text" id="meal-name" placeholder="Омлет" required style="margin-bottom:1rem; width:100%;">
+                                <div class="row">
+                                    <select id="meal-type" required style="width:100%;"><option value="Завтрак">Завтрак</option><option value="Обед">Обед</option><option value="Ужин">Ужин</option></select>
+                                    <input type="number" id="meal-calories" placeholder="Ккал" required style="width:100%;">
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Добавить</button>
+                            </form>
+                        </div>
+                        <div id="meals-list" class="cards-list" style="margin-top:1rem;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Калькуляторы -->
+            <section id="calculators" class="view-section">
+                <header class="section-header">
+                    <h1>Продвинутые Калькуляторы</h1>
+                    <p>Расчет сохраняется в профиль и дает вам +XP!</p>
+                </header>
+                <div class="form-container glass" style="max-width:500px; margin:0 auto;">
+                    <form id="calc-form">
+                        <div class="row">
+                            <div class="form-group"><label>Вес (кг)</label><input type="number" id="calc-weight" required></div>
+                            <div class="form-group"><label>Рост (см)</label><input type="number" id="calc-height" required></div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group"><label>Возраст</label><input type="number" id="calc-age" required></div>
+                            <div class="form-group"><label>Пол</label><select id="calc-gender"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Рассчитать и Сохранить</button>
+                    </form>
+                    <div style="margin-top:2rem; text-align:center;">
+                        <h3>Ваш ИМТ: <span id="bmi-result" style="color:var(--accent-glow)">-</span></h3>
+                        <h3>Норма калорий (BMR): <span id="bmr-result" style="color:var(--accent-glow-secondary)">-</span></h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Форум -->
+            <section id="forum" class="view-section">
+                <header class="section-header">
+                    <h1>CommUnity</h1>
+                    <p>Общение приносит опыт! Пост = 10 XP, Лайк = 1 XP.</p>
+                </header>
+                <div class="form-container glass" style="margin-bottom: 2rem;">
+                    <form id="forum-form">
+                        <textarea id="forum-input" rows="3" placeholder="Что обсудим?" required style="width: 100%; border-radius: 8px; padding: 1rem; background: rgba(0,0,0,0.2); color: var(--text-primary); border: 1px solid var(--border-color);"></textarea>
+                        <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Опубликовать пост</button>
+                    </form>
+                </div>
+                <div id="forum-posts-list" class="cards-list"></div>
+            </section>
+
+            <!-- Советы -->
+            <section id="tips" class="view-section">
+                <header class="section-header"><h1>Советы</h1></header>
+                <div class="stats-grid" id="tips-list"></div>
+            </section>
+
+            <!-- Админ-Интерфейс -->
+            <section id="admin" class="view-section">
+                <header class="section-header">
+                    <h1>Панель Управления</h1>
+                    <p>Доступно только администраторам.</p>
+                </header>
+                <div class="glass" style="padding:1rem; overflow-x:auto;">
+                    <table class="admin-table">
+                        <thead><tr><th>ID</th><th>Имя</th><th>Email</th><th>Роль</th><th>XP</th><th>Действия</th></tr></thead>
+                        <tbody id="admin-users-list"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
     </main>
 
+    <!-- Скрипты -->
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/forum.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/calculators.js"></script>
+    <script src="js/waterTracker.js"></script>
     <script src="app.js"></script>
+    
+    <script>
+        // Бургер меню
+        document.getElementById('burger-menu').addEventListener('click', () => {
+            document.getElementById('nav-links').classList.toggle('show');
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => {
+            document.getElementById('nav-links').classList.remove('show');
+        }));
+
+        // Советы
+        async function loadTips() {
+            try {
+                const res = await fetch('/api/tips');
+                const tips = await res.json();
+                const cont = document.getElementById('tips-list');
+                cont.innerHTML = '';
+                tips.forEach(t => {
+                    const card = document.createElement('div');
+                    card.className = 'stat-card glass';
+                    card.innerHTML = `<h3>${t.title}</h3><p style="color:var(--text-secondary); margin-top: 0.5rem;">${t.content}</p>`;
+                    cont.appendChild(card);
+                });
+            } catch (e) {}
+        }
+        document.addEventListener('DOMContentLoaded', loadTips);
+
+        // Умный поиск
+        document.getElementById('global-search-btn').addEventListener('click', async () => {
+            const q = document.getElementById('global-search-input').value;
+            const resEl = document.getElementById('search-results');
+            if(!q) { resEl.style.display = 'none'; return; }
+            
+            try {
+                const res = await fetch(`/api/search?q=${q}`);
+                const data = await res.json();
+                resEl.innerHTML = '<h3 style="margin-bottom:1rem;">Результаты:</h3>';
+                
+                data.tips.forEach(t => {
+                    resEl.innerHTML += `
+                    <div class="data-card glass" style="flex-direction:column; align-items:flex-start;">
+                        <strong style="color:var(--accent-glow)">💡 Совет: ${t.title}</strong> 
+                        <p style="margin-top:0.5rem;">${t.content}</p>
+                        <button class="btn btn-primary" style="margin-top:1rem; padding:0.4rem 0.8rem;" onclick="document.querySelector('.nav-btn[data-target=\\'tips\\']').click()">Перейти в Советы</button>
+                    </div>`;
+                });
+                data.posts.forEach(p => {
+                    resEl.innerHTML += `
+                    <div class="data-card glass" style="flex-direction:column; align-items:flex-start;">
+                        <strong style="color:var(--accent-glow-secondary)">💬 Форум</strong> 
+                        <p style="margin-top:0.5rem;">${p.content}</p>
+                        <button class="btn btn-primary" style="margin-top:1rem; padding:0.4rem 0.8rem;" onclick="document.querySelector('.nav-btn[data-target=\\'forum\\']').click()">Перейти в CommUnity</button>
+                    </div>`;
+                });
+                if(data.tips.length === 0 && data.posts.length === 0) {
+                    resEl.innerHTML += '<p>Ничего не найдено.</p>';
+                }
+                resEl.style.display = 'flex';
+                resEl.style.flexDirection = 'column';
+            } catch(e) {}
+        });
+
+        // Админ загрузка
+        document.querySelector('[data-target="admin"]').addEventListener('click', async () => {
+            const token = localStorage.getItem('token');
+            try {
+                const response = await fetch('/api/admin/users', { headers: {'Authorization': `Bearer ${token}`} });
+                if(!response.ok) { alert('Отказано в доступе'); return; }
+                const users = await response.json();
+                const tbody = document.getElementById('admin-users-list');
+                tbody.innerHTML = '';
+                users.forEach(u => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${u.id}</td><td>${u.name}</td><td>${u.email}</td>
+                            <td>
+                                <select onchange="updateRole(${u.id}, this.value)" style="padding:0.2rem; background:none; border:1px solid var(--border-color); color:var(--text-primary);">
+                                    <option value="user" ${u.role === 'user' ? 'selected' : ''}>User</option>
+                                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                                </select>
+                            </td>
+                            <td>${u.xp}</td>
+                            <td><button class="btn-like" onclick="alert('Удаление ID ${u.id} в разработке')">Забанить / Удалить</button></td>
+                        </tr>
+                    `;
+                });
+            } catch(e) {}
+        });
+
+        async function updateRole(userId, role) {
+            const token = localStorage.getItem('token');
+            await fetch('/api/admin/role', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json', 'Authorization': `Bearer ${token}`},
+                body: JSON.stringify({ userId, role })
+            });
+            alert('Роль обновлена');
+        }
+    </script>
 </body>
 </html>

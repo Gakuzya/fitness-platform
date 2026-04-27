@@ -51,10 +51,18 @@ navButtons.forEach(btn => {
 // Fetch Requests
 // ========================
 
+// Вспомогательная функция для получения хедеров
+function getAuthHeaders() {
+    const token = localStorage.getItem('token');
+    return token ? { 'Authorization': `Bearer ${token}` } : {};
+}
+
 // Универсальная функция для GET запросов
 async function fetchData(endpoint) {
     try {
-        const response = await fetch(`${API_URL}/${endpoint}`);
+        const response = await fetch(`${API_URL}/${endpoint}`, {
+            headers: getAuthHeaders()
+        });
         if (!response.ok) throw new Error('Ошибка при загрузке данных');
         return await response.json();
     } catch (error) {
@@ -69,7 +77,8 @@ async function postData(endpoint, data) {
         const response = await fetch(`${API_URL}/${endpoint}`, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                ...getAuthHeaders()
             },
             body: JSON.stringify(data)
         });
@@ -87,7 +96,8 @@ async function postData(endpoint, data) {
 async function deleteData(endpoint, id) {
     try {
         const response = await fetch(`${API_URL}/${endpoint}/${id}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: getAuthHeaders()
         });
         
         if (!response.ok) throw new Error('Ошибка при удалении');
